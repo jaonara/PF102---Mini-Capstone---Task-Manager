@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Feature 15: Notification toast (auto-dismissing) -->
+  <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
+  <div class="app">
+
+    <header class="app-header">
+      <div class="header-top">
+        <h1 class="app-title">TASK MANAGER</h1>
+        <!-- Feature 14: Task counters — total, pending, done -->
+        <div class="counter-group">
+          <span class="counter-item">
+            <span class="counter-num" id="total-count">0</span>
+            <span class="counter-label">total</span>
+          </span>
+          <span class="counter-divider"></span>
+          <span class="counter-item">
+            <span class="counter-num" id="pending-count">0</span>
+            <span class="counter-label">pending</span>
+          </span>
+          <span class="counter-divider"></span>
+          <span class="counter-item">
+            <span class="counter-num" id="done-count">0</span>
+            <span class="counter-label">done</span>
+          </span>
+        </div>
+        <!-- Feature 22: Dark mode toggle -->
+        <button class="dark-mode-toggle" id="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+
+      <form class="add-form" id="add-form">
+        <input
+          type="text"
+          class="task-input"
+          id="task-input"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+          maxlength="120"
+        />
+        <!-- Feature 10: Category picker on the add form -->
+        <select class="category-select" id="category-select" aria-label="Category">
+          <option value="general">General</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="school">School</option>
+          <option value="health">Health</option>
+        </select>
+        <!-- Custom timer length -->
+        <input type="number" class="timer-length-input" id="timer-length" min="1" max="120" value="5" aria-label="Timer length in minutes" title="Timer length in minutes" />
+        <!-- Feature 24: Priority selector -->
+        <select class="priority-select" id="priority-select" aria-label="Priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit" class="add-btn">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <line x1="9" y1="2" x2="9" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Add
+        </button>
+      </form>
+      <!-- Feature 25: Export button -->
+      <button class="export-btn" id="export-btn" aria-label="Export tasks as JSON" title="Download tasks as JSON">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export
+      </button>
+    </header>
+
+    <!-- Features 11 + 12 + 13: Filter & search bar -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="10" y1="10" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          class="search-input"
+          id="search-input"
+          placeholder="Search tasks…"
+          autocomplete="off"
+          aria-label="Search tasks"
+        />
+      </div>
+      <!-- Feature 11: Category filter buttons + Feature 24: Priority filter -->
+      <div class="filter-controls">
+        <div class="cat-filters" id="cat-filters" role="group" aria-label="Filter by category">
+          <button class="cat-btn active" data-cat="all">All</button>
+          <button class="cat-btn" data-cat="general">General</button>
+          <button class="cat-btn" data-cat="work">Work</button>
+          <button class="cat-btn" data-cat="personal">Personal</button>
+          <button class="cat-btn" data-cat="school">School</button>
+          <button class="cat-btn" data-cat="health">Health</button>
+        </div>
+        <!-- Feature 24: Priority filter buttons -->
+        <div class="priority-filters" id="priority-filters" role="group" aria-label="Filter by priority">
+          <button class="priority-btn active" data-priority="all">All</button>
+          <button class="priority-btn" data-priority="high">🔴 High</button>
+          <button class="priority-btn" data-priority="medium">🟡 Medium</button>
+          <button class="priority-btn" data-priority="low">🟢 Low</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="task-section">
+      <!-- Feature 16: Loading state indicator -->
+      <div class="loading" id="loading" aria-label="Loading tasks">
+        <span></span><span></span><span></span>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-label="Task list"></ul>
+
+      <div class="empty-state" id="empty-state">
+        <p id="empty-message">No tasks yet — add one above.</p>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
